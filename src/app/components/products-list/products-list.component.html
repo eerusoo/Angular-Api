@@ -1,0 +1,24 @@
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h4 class="mb-0">Listado de productos</h4>
+  <button class="btn btn-outline-primary btn-sm" (click)="reload()">
+    Recargar API
+  </button>
+</div>
+
+<div *ngIf="(error$ | async) as err" class="alert alert-warning" [class.d-none]="!err">
+  {{ err }}
+</div>
+
+<div *ngIf="(loading$ | async)" class="alert alert-info">
+  Cargando productos...
+</div>
+
+<div class="row g-3" *ngIf="(products$ | async) as products">
+  <div class="col-12" *ngIf="products.length === 0 && !(loading$ | async)">
+    <div class="alert alert-secondary">No hay productos que coincidan con el filtro.</div>
+  </div>
+
+  <div class="col-12 col-md-6 col-lg-4" *ngFor="let p of products; trackBy: trackById">
+    <app-product-card [product]="p" (remove)="onRemove($event)"></app-product-card>
+  </div>
+</div>

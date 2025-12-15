@@ -1,0 +1,3 @@
+/* Estilos globales mínimos */
+:root { --app-max: 1200px; }
+.app-container { max-width: var(--app-max); }

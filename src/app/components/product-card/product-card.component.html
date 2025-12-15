@@ -1,0 +1,27 @@
+<div class="card h-100 shadow-sm">
+  <img
+  class="card-img-top"
+  [src]="product.image || 'https://via.placeholder.com/640x360?text=Imagen+no+disponible'"
+  (error)="onImgError($event)"
+  alt="Imagen del producto"
+/>
+
+  <div class="card-body d-flex flex-column">
+    <div class="d-flex align-items-start justify-content-between gap-2">
+      <h5 class="card-title mb-1">{{ product.name }}</h5>
+      <span class="badge" [ngClass]="product.active ? 'text-bg-success' : 'text-bg-secondary'">
+        {{ product.active ? 'Activo' : 'Inactivo' }}
+      </span>
+    </div>
+
+    <p class="text-muted mb-2">{{ product.category | titlecase }}</p>
+    <p class="card-text small flex-grow-1">{{ product.description }}</p>
+
+    <div class="d-flex align-items-center justify-content-between mt-2">
+      <div class="fw-semibold">{{ product.price | number:'1.2-2' }} €</div>
+      <button class="btn btn-outline-danger btn-sm" (click)="remove.emit(product._id)">
+        Eliminar
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title">Filtrar</h5>
+
+    <form #f="ngForm" (ngSubmit)="apply()" class="row g-2">
+      <div class="col-12">
+        <label class="form-label">Nombre</label>
+        <input class="form-control" name="name" [(ngModel)]="model.name" placeholder="Ej: camisa" />
+      </div>
+
+      <div class="col-12">
+        <label class="form-label">Categoría</label>
+        <input class="form-control" name="category" [(ngModel)]="model.category" placeholder="hombre / mujer / niño" />
+      </div>
+
+      <div class="col-12">
+        <label class="form-label">Precio máximo</label>
+        <input class="form-control" name="maxPrice" type="number" [(ngModel)]="model.maxPrice" min="0" step="0.01" />
+      </div>
+
+      <div class="col-12">
+        <label class="form-label">Activo</label>
+        <select class="form-select" name="active" [(ngModel)]="model.active">
+          <option value="">Todos</option>
+          <option value="true">Solo activos</option>
+          <option value="false">Solo inactivos</option>
+        </select>
+      </div>
+
+      <div class="col-12 d-flex gap-2 mt-1">
+        <button class="btn btn-primary" type="submit">Aplicar</button>
+        <button class="btn btn-outline-secondary" type="button" (click)="clear()">Limpiar</button>
+      </div>
+    </form>
+  </div>
+</div>
